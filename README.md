@@ -11,8 +11,8 @@ This entry asks how much of KS²'s two-bank decoder is needed. We removed its se
 |---|---|---|
 | mean test R² (bit-exact Python model of the circuit) | **0.7694** (0.8243 / 0.6916 / 0.7922) | 0.7756 (0.8283 / 0.6984 / 0.8001) |
 | standard cells after synthesis | 107 560 | 188 879 |
-| average power, local run of `flow/measure.sh` | **POWER_TO_FILL µW** (PER_SESSION_TO_FILL) | 7.473 µW (KS²'s local run) |
-| layout | LAYOUT_TO_FILL | – |
+| average power | **≈ 4.3 µW, estimated** (≈ 5.0 / 3.9 / 4.0 by session: pre-route estimate from a zero-delay gate-level simulation and OpenSTA, calibrated on KS²’s measured power) | 7.473 µW (KS²'s local run) |
+| layout | synthesis, placement and clock-tree synthesis complete in our local run of `flow/harden.sh` at 20 % (after the flow’s automatic clock-gate retry for OpenROAD issue #9816); detailed routing was still running on our laptop at submission | – |
 
 These are our local measurements with the official flow, not the organisers' evaluation. The RTL equals the Python model
 bit for bit on every bin we simulated (200 test bins per session, RTL; 1000 bins per session, gate-level).
@@ -62,7 +62,7 @@ NEAT_PYTHON=/path/to/python3 pipeline/run_pipeline.sh all /path/to/data/sandbox
 ```
 
 The pipeline keeps KS²'s fixed seeds, single-threaded CPU training and AVX2 settings. `evaluate/regenerate.sh` on our
-machine REGEN_TO_FILL.
+machine reproduces the generated files of all three sessions exactly.
 
 ## Attribution and licence
 
